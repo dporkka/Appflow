@@ -86,9 +86,7 @@ export function useWorkflow(initialWorkflow?: Workflow | null) {
     setNodes((nds) => [...nds, node]);
   }, []);
 
-  const addEdge = useCallback((edge: WorkflowEdge) => {
-    setEdges((eds) => [...eds, edge]);
-  }, []);
+
 
   const setWorkflow = useCallback((nodes: WorkflowNode[], edges: WorkflowEdge[]) => {
     setNodes(nodes);
@@ -129,7 +127,6 @@ export function useWorkflow(initialWorkflow?: Workflow | null) {
     onEdgesChange,
     onConnect,
     addNode,
-    addEdge,
     updateNode,
     deleteNode,
     deleteEdge,

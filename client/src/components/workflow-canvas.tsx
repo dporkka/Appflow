@@ -16,6 +16,7 @@ import { WorkflowNode as WorkflowNodeType, WorkflowEdge } from "@shared/schema";
 import { ZoomIn, ZoomOut, Maximize } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
+// Define nodeTypes outside component to prevent recreation on each render
 const nodeTypes = {
   workflowNode: WorkflowNode,
 };

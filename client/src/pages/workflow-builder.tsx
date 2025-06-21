@@ -37,7 +37,6 @@ export default function WorkflowBuilder() {
     onEdgesChange,
     onConnect,
     addNode,
-    addEdge,
     updateNode,
     deleteNode,
     deleteEdge,
