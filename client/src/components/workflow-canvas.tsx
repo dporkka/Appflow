@@ -105,7 +105,7 @@ export default function WorkflowCanvas({
   );
 
   return (
-    <div className="h-full relative workflow-canvas" onKeyDown={onKeyDown} tabIndex={0}>
+    <div className="h-full w-full relative workflow-canvas" onKeyDown={onKeyDown} tabIndex={0} style={{ minHeight: '600px' }}>
       {/* Canvas Controls */}
       <div className="canvas-controls">
         <Button
@@ -147,6 +147,7 @@ export default function WorkflowCanvas({
         connectionMode={ConnectionMode.Loose}
         fitView
         className="workflow-flow"
+        style={{ width: '100%', height: '100%' }}
       >
         <Background gap={16} size={1} color="#A0AEC0" />
         <Controls showInteractive={false} />

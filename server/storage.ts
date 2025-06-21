@@ -136,8 +136,8 @@ export class MemStorage implements IStorage {
       ...insertWorkflow,
       id,
       description: insertWorkflow.description || null,
-      nodes: Array.isArray(insertWorkflow.nodes) ? insertWorkflow.nodes : [],
-      edges: Array.isArray(insertWorkflow.edges) ? insertWorkflow.edges : [],
+      nodes: Array.isArray(insertWorkflow.nodes) ? insertWorkflow.nodes as WorkflowNode[] : [],
+      edges: Array.isArray(insertWorkflow.edges) ? insertWorkflow.edges as WorkflowEdge[] : [],
       isActive: insertWorkflow.isActive || false,
       createdAt: now,
       updatedAt: now
@@ -154,8 +154,8 @@ export class MemStorage implements IStorage {
       ...workflow,
       ...updates,
       description: updates.description !== undefined ? updates.description : workflow.description,
-      nodes: Array.isArray(updates.nodes) ? updates.nodes : workflow.nodes,
-      edges: Array.isArray(updates.edges) ? updates.edges : workflow.edges,
+      nodes: Array.isArray(updates.nodes) ? updates.nodes as WorkflowNode[] : workflow.nodes,
+      edges: Array.isArray(updates.edges) ? updates.edges as WorkflowEdge[] : workflow.edges,
       isActive: updates.isActive !== undefined ? updates.isActive : workflow.isActive,
       updatedAt: new Date()
     };
@@ -184,7 +184,7 @@ export class MemStorage implements IStorage {
       id,
       input: insertExecution.input || null,
       output: insertExecution.output || null,
-      logs: Array.isArray(insertExecution.logs) ? insertExecution.logs : [],
+      logs: Array.isArray(insertExecution.logs) ? insertExecution.logs as string[] : [],
       status: insertExecution.status as "pending" | "running" | "success" | "error",
       startedAt: now,
       completedAt: null
@@ -203,7 +203,7 @@ export class MemStorage implements IStorage {
       status: (updates.status as "pending" | "running" | "success" | "error") || execution.status,
       input: updates.input !== undefined ? updates.input : execution.input,
       output: updates.output !== undefined ? updates.output : execution.output,
-      logs: Array.isArray(updates.logs) ? updates.logs : execution.logs,
+      logs: Array.isArray(updates.logs) ? updates.logs as string[] : execution.logs,
       completedAt: updates.status && ['success', 'error'].includes(updates.status) ? new Date() : execution.completedAt
     };
     this.workflowExecutions.set(id, updatedExecution);

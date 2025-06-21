@@ -37,9 +37,11 @@ export default function WorkflowBuilder() {
     onEdgesChange,
     onConnect,
     addNode,
+    addEdge,
     updateNode,
     deleteNode,
     deleteEdge,
+    setWorkflow,
   } = useWorkflow(currentWorkflow);
 
   const saveWorkflowMutation = useMutation({
@@ -104,9 +106,8 @@ export default function WorkflowBuilder() {
             <NaturalLanguageInput
               projectId={selectedProject}
               onWorkflowGenerated={(workflow) => {
-                // Handle generated workflow
-                workflow.nodes.forEach(node => addNode(node));
-                // Add edges would need to be implemented
+                // Set the entire generated workflow
+                setWorkflow(workflow.nodes, workflow.edges);
               }}
             />
             <NodePalette onNodeAdd={addNode} />

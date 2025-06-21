@@ -24,14 +24,14 @@
   --ring: hsl(213, 20%, 21%);
   --radius: 0.5rem;
   
-  /* Custom workflow colors */
-  --primary-purple: hsl(242, 83%, 71%);
-  --secondary-purple: hsl(271, 48%, 55%);
-  --background-gray: hsl(210, 40%, 98%);
-  --text-main: hsl(213, 20%, 21%);
-  --success-green: hsl(120, 48%, 60%);
-  --node-white: hsl(0, 0%, 100%);
-  --connections-gray: hsl(220, 14%, 71%);
+  /* Custom workflow colors matching style guide */
+  --primary-purple: hsl(242, 83%, 67%); /* #667EEA */
+  --secondary-purple: hsl(271, 48%, 55%); /* #764BA2 */
+  --background-gray: hsl(210, 40%, 98%); /* #F7FAFC */
+  --text-main: hsl(213, 20%, 21%); /* #2D3748 */
+  --success-green: hsl(120, 48%, 60%); /* #48BB78 */
+  --node-white: hsl(0, 0%, 100%); /* #FFFFFF */
+  --connections-gray: hsl(220, 14%, 71%); /* #A0AEC0 */
 }
 
 .dark {
