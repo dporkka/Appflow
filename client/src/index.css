@@ -1,0 +1,274 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(213, 20%, 21%);
+  --muted: hsl(210, 40%, 96%);
+  --muted-foreground: hsl(215, 16%, 47%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(213, 20%, 21%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(213, 20%, 21%);
+  --border: hsl(214, 32%, 91%);
+  --input: hsl(214, 32%, 91%);
+  --primary: hsl(242, 83%, 71%);
+  --primary-foreground: hsl(210, 40%, 98%);
+  --secondary: hsl(210, 40%, 96%);
+  --secondary-foreground: hsl(222, 84%, 5%);
+  --accent: hsl(210, 40%, 96%);
+  --accent-foreground: hsl(222, 84%, 5%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(210, 40%, 98%);
+  --ring: hsl(213, 20%, 21%);
+  --radius: 0.5rem;
+  
+  /* Custom workflow colors */
+  --primary-purple: hsl(242, 83%, 71%);
+  --secondary-purple: hsl(271, 48%, 55%);
+  --background-gray: hsl(210, 40%, 98%);
+  --text-main: hsl(213, 20%, 21%);
+  --success-green: hsl(120, 48%, 60%);
+  --node-white: hsl(0, 0%, 100%);
+  --connections-gray: hsl(220, 14%, 71%);
+}
+
+.dark {
+  --background: hsl(240, 10%, 4%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 4%, 16%);
+  --muted-foreground: hsl(240, 5%, 65%);
+  --popover: hsl(240, 10%, 4%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 4%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 4%, 16%);
+  --input: hsl(240, 4%, 16%);
+  --primary: hsl(242, 83%, 71%);
+  --primary-foreground: hsl(210, 40%, 98%);
+  --secondary: hsl(240, 4%, 16%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 4%, 16%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 63%, 31%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 5%, 84%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Workflow Canvas Styles */
+.workflow-canvas {
+  background-color: var(--background-gray);
+  background-image: radial-gradient(circle, hsl(220, 14%, 71%) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* React Flow Custom Styles */
+.react-flow__node {
+  border-radius: 8px;
+  border: 2px solid hsl(214, 32%, 91%);
+  background: var(--node-white);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  font-family: 'Inter', sans-serif;
+}
+
+.react-flow__node.selected {
+  border-color: var(--primary-purple);
+  box-shadow: 0 0 0 2px var(--primary-purple);
+}
+
+.react-flow__edge-path {
+  stroke: var(--connections-gray);
+  stroke-width: 2;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: var(--primary-purple);
+}
+
+.react-flow__handle {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--primary-purple);
+  border: 2px solid white;
+}
+
+.react-flow__handle-connecting {
+  background: var(--success-green);
+}
+
+/* Custom Node Styles */
+.workflow-node {
+  min-width: 200px;
+  padding: 16px;
+}
+
+.workflow-node-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.workflow-node-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.workflow-node-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-main);
+}
+
+.workflow-node-type {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  text-transform: capitalize;
+}
+
+.workflow-node-content {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  line-height: 1.4;
+}
+
+/* Node Type Colors */
+.node-webhook .workflow-node-icon {
+  background-color: hsl(217, 91%, 95%);
+  color: hsl(217, 91%, 60%);
+}
+
+.node-schedule .workflow-node-icon {
+  background-color: hsl(142, 76%, 93%);
+  color: hsl(142, 76%, 36%);
+}
+
+.node-email .workflow-node-icon {
+  background-color: hsl(0, 84%, 95%);
+  color: hsl(0, 84%, 60%);
+}
+
+.node-http .workflow-node-icon {
+  background-color: hsl(271, 91%, 95%);
+  color: hsl(271, 91%, 65%);
+}
+
+.node-database .workflow-node-icon {
+  background-color: hsl(45, 93%, 95%);
+  color: hsl(45, 93%, 47%);
+}
+
+.node-condition .workflow-node-icon {
+  background-color: hsl(24, 100%, 95%);
+  color: hsl(24, 100%, 50%);
+}
+
+.node-delay .workflow-node-icon {
+  background-color: hsl(263, 85%, 95%);
+  color: hsl(263, 85%, 60%);
+}
+
+/* Sidebar Styles */
+.sidebar-section {
+  border-bottom: 1px solid hsl(214, 32%, 91%);
+}
+
+.draggable-node {
+  transition: all 0.2s ease;
+  cursor: grab;
+}
+
+.draggable-node:hover {
+  transform: scale(1.02);
+  border-color: var(--primary-purple);
+}
+
+.draggable-node:active {
+  cursor: grabbing;
+  transform: scale(0.98);
+}
+
+/* Canvas Controls */
+.canvas-controls {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+}
+
+.canvas-control-btn {
+  padding: 8px 12px;
+  background: white;
+  border: 1px solid hsl(214, 32%, 91%);
+  border-radius: 6px;
+  font-size: 14px;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.canvas-control-btn:hover {
+  background: hsl(210, 40%, 96%);
+}
+
+/* Status indicators */
+.status-active {
+  background-color: hsl(142, 76%, 93%);
+  color: hsl(142, 76%, 36%);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-processing {
+  background-color: hsl(45, 93%, 95%);
+  color: hsl(45, 93%, 47%);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-error {
+  background-color: hsl(0, 84%, 95%);
+  color: hsl(0, 84%, 60%);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Animation for workflow execution */
+@keyframes pulse-execution {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.executing {
+  animation: pulse-execution 2s infinite;
+}
