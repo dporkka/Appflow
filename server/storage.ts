@@ -95,6 +95,7 @@ export class MemStorage implements IStorage {
     const project: Project = {
       ...insertProject,
       id,
+      description: insertProject.description || null,
       createdAt: now,
       updatedAt: now
     };
@@ -134,6 +135,10 @@ export class MemStorage implements IStorage {
     const workflow: Workflow = {
       ...insertWorkflow,
       id,
+      description: insertWorkflow.description || null,
+      nodes: Array.isArray(insertWorkflow.nodes) ? insertWorkflow.nodes : [],
+      edges: Array.isArray(insertWorkflow.edges) ? insertWorkflow.edges : [],
+      isActive: insertWorkflow.isActive || false,
       createdAt: now,
       updatedAt: now
     };
@@ -148,6 +153,10 @@ export class MemStorage implements IStorage {
     const updatedWorkflow: Workflow = {
       ...workflow,
       ...updates,
+      description: updates.description !== undefined ? updates.description : workflow.description,
+      nodes: Array.isArray(updates.nodes) ? updates.nodes : workflow.nodes,
+      edges: Array.isArray(updates.edges) ? updates.edges : workflow.edges,
+      isActive: updates.isActive !== undefined ? updates.isActive : workflow.isActive,
       updatedAt: new Date()
     };
     this.workflows.set(id, updatedWorkflow);
@@ -173,6 +182,10 @@ export class MemStorage implements IStorage {
     const execution: WorkflowExecution = {
       ...insertExecution,
       id,
+      input: insertExecution.input || null,
+      output: insertExecution.output || null,
+      logs: Array.isArray(insertExecution.logs) ? insertExecution.logs : [],
+      status: insertExecution.status as "pending" | "running" | "success" | "error",
       startedAt: now,
       completedAt: null
     };
@@ -187,6 +200,10 @@ export class MemStorage implements IStorage {
     const updatedExecution: WorkflowExecution = {
       ...execution,
       ...updates,
+      status: (updates.status as "pending" | "running" | "success" | "error") || execution.status,
+      input: updates.input !== undefined ? updates.input : execution.input,
+      output: updates.output !== undefined ? updates.output : execution.output,
+      logs: Array.isArray(updates.logs) ? updates.logs : execution.logs,
       completedAt: updates.status && ['success', 'error'].includes(updates.status) ? new Date() : execution.completedAt
     };
     this.workflowExecutions.set(id, updatedExecution);
